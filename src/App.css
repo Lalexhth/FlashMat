@@ -1,0 +1,228 @@
+:root {
+    --blue-brand: #2b58f0;
+    --bg-main: #f5f8ff;
+    --text-primary: #1a1a1a;
+    --text-muted: #555;
+    --white: #ffffff;
+}
+
+/* Base Shell */
+.app-shell {
+    width: 375px;
+    height: 667px;
+    margin: 20px auto;
+    background: var(--bg-main);
+    border-radius: 30px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* SOLUCIÓN AL TEXTO INVISIBLE: Forzamos color oscuro en etiquetas y valores */
+.brand-text, .view-title, .config-label, .bt-text, .score-counter, .score-label,
+h3, .setting-item span, .detail-box,
+.stat-unit small, .stat-unit strong {
+    color: var(--blue-brand) !important; /* Usamos tu azul para que resalte en las tarjetas blancas */
+    font-weight: 700;
+}
+
+.screen {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 25px;
+    box-sizing: border-box;
+}
+
+/* Splash */
+.splash-bg {
+    background: linear-gradient(180deg, #4b6cb7 0%, #182848 100%);
+    justify-content: center;
+    align-items: center;
+}
+
+.logo-text {
+    color: white !important;
+    font-size: 3rem;
+    margin-bottom: 40px;
+}
+
+.btn-comenzar {
+    padding: 16px 50px;
+    border-radius: 35px;
+    border: none;
+    font-weight: bold;
+    background: white;
+    color: var(--blue-brand);
+    cursor: pointer;
+}
+
+/* Menu Principal */
+.conn-status-tag {
+    background: white;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    color: #888;
+    border: 1px solid #eee;
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.card {
+    height: 135px;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white !important;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.green {
+    background: #2ecc71;
+}
+
+.blue {
+    background: #3498db;
+}
+
+.purple {
+    background: #9b59b6;
+}
+
+.orange {
+    background: #e67e22;
+}
+
+/* Tarjetas Blancas: Ajuste de contraste sutil */
+.config-card, .bt-status-card, .detail-box, .mini-stats-panel {
+    background: var(--white);
+    padding: 20px;
+    border-radius: 20px;
+    margin-bottom: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05); /* Sombra para separar la tarjeta blanca del fondo crema */
+}
+
+.mini-stats-panel {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 20px;
+}
+
+.stat-unit {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+}
+
+/* Juego: Círculo completo de color */
+.mat-grid-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    background: #111;
+    padding: 18px;
+    border-radius: 25px;
+    margin-top: 20px;
+}
+
+.tile-button {
+    height: 62px;
+    background: #222;
+    border-radius: 50%;
+    border: 3px solid #333;
+    cursor: pointer;
+}
+
+    .tile-button.active {
+        background: var(--current-color);
+        box-shadow: 0 0 15px var(--current-color), 0 0 30px var(--current-color);
+        border-color: rgba(255,255,255,0.3);
+    }
+
+/* Barra Tiempo */
+.reaction-timer-container {
+    width: 100%;
+    height: 8px;
+    background: #eee;
+    border-radius: 10px;
+    margin-top: 30px;
+    overflow: hidden;
+}
+
+.reaction-timer-bar {
+    height: 100%;
+    background: #2ecc71;
+    animation: timer-fill linear forwards;
+}
+
+@keyframes timer-fill {
+    from {
+        width: 100%;
+    }
+
+    to {
+        width: 0%;
+    }
+}
+
+/* Stats Finales */
+.score-summary-card {
+    background: #2ecc71;
+    padding: 30px;
+    border-radius: 25px;
+    text-align: center;
+    color: white;
+    margin-bottom: 20px;
+}
+
+    .score-summary-card .score-val {
+        font-size: 3.5rem;
+        font-weight: 800;
+        color: white !important;
+    }
+
+.stats-detail-row {
+    display: flex;
+    gap: 15px;
+}
+
+.success-txt {
+    color: #2ecc71;
+    font-weight: bold;
+}
+
+.error-txt {
+    color: #e74c3c;
+    font-weight: bold;
+}
+
+.retry-btn {
+    width: 100%;
+    padding: 18px;
+    border-radius: 20px;
+    border: none;
+    background: var(--blue-brand);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Modo Oscuro */
+.dark-mode {
+    filter: invert(0.92) hue-rotate(180deg);
+}
+
+    .dark-mode .qr-box, .dark-mode b, .dark-mode strong, .dark-mode .score-summary-card {
+        filter: invert(1) hue-rotate(180deg);
+    }
