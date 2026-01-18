@@ -1,30 +1,25 @@
 :root {
-    --blue-brand: #2b58f0;
-    --bg-main: #f5f8ff;
-    --text-primary: #1a1a1a;
-    --text-muted: #555;
+    --bg-main: #f8f9fa;
+    --bg-config: #ea91e4;
+    --bg-conexion: #b18cf7;
+    --blue-brand: #77d1f9;
+    --green-brand: #96e03a;
     --white: #ffffff;
+    --text-dark: #1a1a1a;
+    --shadow: 0px 8px 15px rgba(0, 0, 0, 0.12);
 }
 
-/* Base Shell */
 .app-shell {
     width: 375px;
-    height: 667px;
+    height: 750px;
     margin: 20px auto;
     background: var(--bg-main);
-    border-radius: 30px;
+    border-radius: 35px;
     overflow: hidden;
     position: relative;
-    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.15);
     font-family: 'Segoe UI', sans-serif;
-}
-
-/* SOLUCIÓN AL TEXTO INVISIBLE: Forzamos color oscuro en etiquetas y valores */
-.brand-text, .view-title, .config-label, .bt-text, .score-counter, .score-label,
-h3, .setting-item span, .detail-box,
-.stat-unit small, .stat-unit strong {
-    color: var(--blue-brand) !important; /* Usamos tu azul para que resalte en las tarjetas blancas */
-    font-weight: 700;
+    color: var(--text-dark);
 }
 
 .screen {
@@ -32,52 +27,66 @@ h3, .setting-item span, .detail-box,
     height: 100%;
     display: flex;
     flex-direction: column;
-    padding: 25px;
+    padding: 20px;
     box-sizing: border-box;
 }
 
 /* Splash */
 .splash-bg {
-    background: linear-gradient(180deg, #4b6cb7 0%, #182848 100%);
+    background: #000;
     justify-content: center;
     align-items: center;
 }
 
-.logo-text {
-    color: white !important;
-    font-size: 3rem;
-    margin-bottom: 40px;
+.logo-text-splash {
+    color: white;
+    font-size: 60px;
+    font-weight: 900;
+    margin-bottom: 20px;
 }
 
-.btn-comenzar {
-    padding: 16px 50px;
-    border-radius: 35px;
+/* Headers */
+.status-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.brand-text {
+    font-size: 28px;
+    font-weight: 900;
+}
+
+.nav-header {
+    margin-bottom: 20px;
+}
+
+.view-title {
+    font-size: 30px;
+    font-weight: 900;
+    margin: 10px 0;
+}
+
+.back-link {
+    background: none;
     border: none;
-    font-weight: bold;
-    background: white;
-    color: var(--blue-brand);
+    font-size: 16px;
+    color: #444;
     cursor: pointer;
+    padding: 0;
+    font-weight: 600;
 }
 
-/* Menu Principal */
-.conn-status-tag {
-    background: white;
-    padding: 5px 12px;
-    border-radius: 20px;
-    font-size: 0.8rem;
-    color: #888;
-    border: 1px solid #eee;
-}
-
+/* Menu Grid */
 .menu-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 15px;
-    margin-top: 15px;
 }
 
 .card {
-    height: 135px;
+    height: 150px;
     border-radius: 20px;
     display: flex;
     flex-direction: column;
@@ -85,47 +94,43 @@ h3, .setting-item span, .detail-box,
     align-items: center;
     color: white !important;
     cursor: pointer;
-    font-weight: 600;
+    font-weight: 700;
+    font-size: 18px;
+    box-shadow: var(--shadow);
+    border: none;
+    gap: 10px;
 }
 
+    .card b {
+        font-size: 35px;
+    }
+
 .green {
-    background: #2ecc71;
+    background: var(--blue-brand);
 }
 
 .blue {
-    background: #3498db;
+    background: var(--green-brand);
 }
 
 .purple {
-    background: #9b59b6;
+    background: var(--bg-conexion);
 }
 
 .orange {
-    background: #e67e22;
+    background: var(--bg-config);
 }
 
-/* Tarjetas Blancas: Ajuste de contraste sutil */
-.config-card, .bt-status-card, .detail-box, .mini-stats-panel {
+/* White Cards (Neumorphic) */
+.config-card, .bt-status-card, .mini-stats-panel, .detail-box {
     background: var(--white);
     padding: 20px;
-    border-radius: 20px;
+    border-radius: 25px;
     margin-bottom: 15px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.05); /* Sombra para separar la tarjeta blanca del fondo crema */
+    box-shadow: var(--shadow);
 }
 
-.mini-stats-panel {
-    display: flex;
-    justify-content: space-around;
-    margin-top: 20px;
-}
-
-.stat-unit {
-    display: flex;
-    flex-direction: column;
-    text-align: center;
-}
-
-/* Juego: Círculo completo de color */
+/* JUEGO: Grid de 4x4 */
 .mat-grid-container {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -134,26 +139,29 @@ h3, .setting-item span, .detail-box,
     padding: 18px;
     border-radius: 25px;
     margin-top: 20px;
+    justify-items: center;
 }
 
 .tile-button {
-    height: 62px;
+    width: 60px;
+    height: 60px;
     background: #222;
     border-radius: 50%;
     border: 3px solid #333;
     cursor: pointer;
+    transition: all 0.1s;
 }
 
     .tile-button.active {
         background: var(--current-color);
-        box-shadow: 0 0 15px var(--current-color), 0 0 30px var(--current-color);
-        border-color: rgba(255,255,255,0.3);
+        box-shadow: 0 0 20px var(--current-color);
+        border-color: white;
     }
 
-/* Barra Tiempo */
+/* Barra de Tiempo */
 .reaction-timer-container {
     width: 100%;
-    height: 8px;
+    height: 10px;
     background: #eee;
     border-radius: 10px;
     margin-top: 30px;
@@ -162,7 +170,7 @@ h3, .setting-item span, .detail-box,
 
 .reaction-timer-bar {
     height: 100%;
-    background: #2ecc71;
+    background: var(--green-brand);
     animation: timer-fill linear forwards;
 }
 
@@ -176,53 +184,59 @@ h3, .setting-item span, .detail-box,
     }
 }
 
-/* Stats Finales */
+/* Stats */
 .score-summary-card {
-    background: #2ecc71;
+    background: var(--blue-brand);
     padding: 30px;
     border-radius: 25px;
     text-align: center;
     color: white;
     margin-bottom: 20px;
+    box-shadow: var(--shadow);
 }
-
-    .score-summary-card .score-val {
-        font-size: 3.5rem;
-        font-weight: 800;
-        color: white !important;
-    }
 
 .stats-detail-row {
-    display: flex;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     gap: 15px;
+    margin-bottom: 15px;
 }
 
-.success-txt {
-    color: #2ecc71;
-    font-weight: bold;
-}
-
-.error-txt {
-    color: #e74c3c;
-    font-weight: bold;
-}
-
-.retry-btn {
+/* Botones Acción */
+.action-btn {
     width: 100%;
     padding: 18px;
+    background: white;
     border-radius: 20px;
     border: none;
-    background: var(--blue-brand);
-    color: white;
-    font-weight: bold;
+    font-weight: 700;
+    box-shadow: var(--shadow);
+    margin-bottom: 10px;
     cursor: pointer;
+    color: #444; /* Color base para que se vea el texto */
 }
 
-/* Modo Oscuro */
 .dark-mode {
     filter: invert(0.92) hue-rotate(180deg);
 }
 
-    .dark-mode .qr-box, .dark-mode b, .dark-mode strong, .dark-mode .score-summary-card {
-        filter: invert(1) hue-rotate(180deg);
-    }
+/* --- ADICIONES PARA LAS IMÁGENES --- */
+
+.btn-blue-text {
+    color: #2b58f0 !important; /* Color azul para los botones en fondo morado */
+}
+
+.extra-stats-card {
+    background: var(--white);
+    padding: 20px;
+    border-radius: 25px;
+    box-shadow: var(--shadow);
+}
+
+.stat-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 8px 0;
+    font-weight: 600;
+}
