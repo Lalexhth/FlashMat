@@ -3,13 +3,18 @@ import { QRCodeSVG } from 'qrcode.react';
 import './App.css';
 
 const App = () => {
-    // Estados de navegación y juego
-    const [view, setView] = useState('splash');
+    // Estados de navegación (Actualizado para evitar 404)
+    const [view, setView] = useState(() => {
+        const hash = window.location.hash.replace('#/', '');
+        return hash || 'splash';
+    });
+
+    // Estados de juego originales
     const [score, setScore] = useState(0);
     const [highScore, setHighScore] = useState(0);
     const [gamesPlayed, setGamesPlayed] = useState(0);
 
-    // Estados de lógica de juego
+    // Estados de lógica de juego originales
     const [activeLight, setActiveLight] = useState(null);
     const [lightColor, setLightColor] = useState('#2ecc71');
     const [clicks, setClicks] = useState(0);
@@ -17,34 +22,33 @@ const App = () => {
     const [currentStreak, setCurrentStreak] = useState(0);
     const [maxStreak, setMaxStreak] = useState(0);
 
-    // Estados de configuración
+    // Estados de configuración originales
     const [sonidos, setSonidos] = useState(true);
     const [modoOscuro, setModoOscuro] = useState(false);
     const [dificultad, setDificultad] = useState('Media');
     const [showQR, setShowQR] = useState(false);
 
-    // ESTADOS BLUETOOTH
+    // ESTADOS BLUETOOTH originales
     const [device, setDevice] = useState(null);
     const [isConnecting, setIsConnecting] = useState(false);
 
     const timerRef = useRef(null);
     const colores = ['#FF007A', '#00E5FF', '#FFD600', '#2ecc71', '#9b59b6'];
 
-    // --- PARTE AGREGADA PARA ARREGLAR ERROR 404 ---
-    useEffect(() => {
-        const handleHashChange = () => {
-            const currentHash = window.location.hash.replace('#/', '');
-            if (currentHash && currentHash !== view) setView(currentHash);
-        };
-        window.addEventListener('hashchange', handleHashChange);
-        return () => window.removeEventListener('hashchange', handleHashChange);
-    }, [view]);
-
-    const navigate = (newView) => {
+    // LÓGICA DE NAVEGACIÓN (Para que Netlify no falle)
+    const navigateTo = (newView) => {
         window.location.hash = `/${newView}`;
         setView(newView);
     };
-    // ----------------------------------------------
+
+    useEffect(() => {
+        const handleHashChange = () => {
+            const h = window.location.hash.replace('#/', '');
+            if (h) setView(h);
+        };
+        window.addEventListener('hashchange', handleHashChange);
+        return () => window.removeEventListener('hashchange', handleHashChange);
+    }, []);
 
     useEffect(() => {
         const savedHS = localStorage.getItem('flashmat_highscore');
@@ -53,14 +57,14 @@ const App = () => {
         if (savedGames) setGamesPlayed(parseInt(savedGames));
     }, []);
 
-    // FUNCIONES BLUETOOTH
+    // FUNCIONES BLUETOOTH originales
     const connectBluetooth = async () => {
         setIsConnecting(true);
         try {
             const selectedDevice = await navigator.bluetooth.requestDevice({
                 acceptAllDevices: true
             });
-            const server = await selectedDevice.gatt.connect();
+            await selectedDevice.gatt.connect();
             setDevice(selectedDevice);
 
             selectedDevice.addEventListener('gattserverdisconnected', () => {
@@ -80,7 +84,7 @@ const App = () => {
         }
     };
 
-    // LÓGICA DE JUEGO
+    // LÓGICA DE JUEGO original
     const spawnLight = useCallback(() => {
         if (timerRef.current) clearTimeout(timerRef.current);
         const randomIndex = Math.floor(Math.random() * 16);
@@ -97,7 +101,7 @@ const App = () => {
         setHits(0);
         setClicks(0);
         setCurrentStreak(0);
-        navigate('playing');
+        navigateTo('playing');
         spawnLight();
     };
 
@@ -130,7 +134,7 @@ const App = () => {
             setHighScore(score);
             localStorage.setItem('flashmat_highscore', score);
         }
-        navigate('stats');
+        navigateTo('stats');
     };
 
     const precision = clicks > 0 ? Math.round((hits / clicks) * 100) : 0;
@@ -144,7 +148,7 @@ const App = () => {
                 <div className="screen splash-bg">
                     <h1 className="logo-text-splash">Beats</h1>
                     <div style={{ fontSize: '80px' }}>🐱</div>
-                    <button className="action-btn" style={{ background: 'var(--green-brand)', color: 'white', marginTop: '40px', width: '200px' }} onClick={() => navigate('menu')}>Comenzar</button>
+                    <button className="action-btn" style={{ background: 'var(--green-brand)', color: 'white', marginTop: '40px', width: '200px' }} onClick={() => navigateTo('menu')}>Comenzar</button>
                 </div>
             )}
 
@@ -159,9 +163,9 @@ const App = () => {
                     </div>
                     <div className="menu-grid">
                         <div className="card green" onClick={startGame}><b>▶</b> Iniciar Juego</div>
-                        <div className="card blue" onClick={() => navigate('stats')}><b>📊</b> Estadisticas</div>
-                        <div className="card purple" onClick={() => navigate('conn')}><b>📶</b> Conexion</div>
-                        <div className="card orange" onClick={() => navigate('config')}><b>⚙️</b> Configuracion</div>
+                        <div className="card blue" onClick={() => navigateTo('stats')}><b>📊</b> Estadisticas</div>
+                        <div className="card purple" onClick={() => navigateTo('conn')}><b>📶</b> Conexion</div>
+                        <div className="card orange" onClick={() => navigateTo('config')}><b>⚙️</b> Configuracion</div>
                     </div>
                     <div className="mini-stats-panel" style={{ marginTop: 'auto', display: 'flex', justifyContent: 'space-around' }}>
                         <div style={{ textAlign: 'center' }}><small>Mejor Puntaje</small><br /><strong style={{ color: 'var(--blue-brand)', fontSize: '20px' }}>{highScore}</strong></div>
@@ -173,7 +177,7 @@ const App = () => {
             {/* CONFIGURACION */}
             {view === 'config' && (
                 <div className="screen" style={{ background: 'var(--bg-config)' }}>
-                    <button className="back-link" onClick={() => navigate('menu')}>← Volver</button>
+                    <button className="back-link" onClick={() => navigateTo('menu')}>← Volver</button>
                     <h2 className="view-title">Configuracion</h2>
                     <div className="config-card">
                         <p style={{ margin: '0 0 10px 0', fontWeight: 'bold' }}>Dificultad:</p>
@@ -197,10 +201,10 @@ const App = () => {
                 </div>
             )}
 
-            {/* CONEXION CON BLUETOOTH FUNCIONAL */}
+            {/* CONEXION */}
             {view === 'conn' && (
                 <div className="screen" style={{ background: 'var(--bg-conexion)' }}>
-                    <button className="back-link" onClick={() => navigate('menu')}>← Volver</button>
+                    <button className="back-link" onClick={() => navigateTo('menu')}>← Volver</button>
                     <h2 className="view-title">Conexion</h2>
                     <div className="bt-status-card" style={{ textAlign: 'center', marginBottom: '30px' }}>
                         <div style={{ fontSize: '40px', color: device ? 'var(--green-brand)' : '#ccc' }}>ᛒ</div>
@@ -235,7 +239,7 @@ const App = () => {
             {view === 'playing' && (
                 <div className="screen">
                     <div className="status-bar">
-                        <button className="back-link" onClick={() => { if (timerRef.current) clearTimeout(timerRef.current); navigate('menu'); }}>← Salir</button>
+                        <button className="back-link" onClick={() => { if (timerRef.current) clearTimeout(timerRef.current); navigateTo('menu'); }}>← Salir</button>
                         <span className="brand-text">Puntos: {score}</span>
                     </div>
                     <div className="mat-grid-container">
@@ -257,7 +261,7 @@ const App = () => {
             {/* ESTADISTICAS */}
             {view === 'stats' && (
                 <div className="screen">
-                    <button className="back-link" onClick={() => navigate('menu')}>← Volver</button>
+                    <button className="back-link" onClick={() => navigateTo('menu')}>← Volver</button>
                     <h2 className="view-title">Estadisticas</h2>
                     <div className="score-summary-card">
                         <div style={{ fontSize: '40px' }}>🏆</div>
