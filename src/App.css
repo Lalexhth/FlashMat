@@ -31,18 +31,40 @@
     box-sizing: border-box;
 }
 
-/* Splash */
+/* Splash Screen Actualizado con fondo Blanco */
 .splash-bg {
-    background: #000;
+    background: #ffffff; /* <--- Cambiado de #000 a #ffffff */
     justify-content: center;
     align-items: center;
 }
 
-.logo-text-splash {
-    color: white;
-    font-size: 60px;
-    font-weight: 900;
-    margin-bottom: 20px;
+/* Nueva clase para el logo de las letras Beats */
+.beats-text-img {
+    width: 250px;
+    height: auto;
+    margin-bottom: -10px; /* Para que quede cerca del gato */
+    object-fit: contain;
+    animation: fadeIn 0.8s ease-in;
+}
+
+.main-logo-img {
+    width: 220px;
+    height: auto;
+    margin-bottom: 10px;
+    object-fit: contain;
+    animation: fadeIn 1.2s ease-in;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
 }
 
 /* Headers */
@@ -56,10 +78,6 @@
 .brand-text {
     font-size: 28px;
     font-weight: 900;
-}
-
-.nav-header {
-    margin-bottom: 20px;
 }
 
 .view-title {
@@ -121,7 +139,7 @@
     background: var(--bg-config);
 }
 
-/* White Cards (Neumorphic) */
+/* Containers */
 .config-card, .bt-status-card, .mini-stats-panel, .detail-box {
     background: var(--white);
     padding: 20px;
@@ -130,7 +148,7 @@
     box-shadow: var(--shadow);
 }
 
-/* JUEGO: Grid de 4x4 */
+/* Juego */
 .mat-grid-container {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -202,7 +220,6 @@
     margin-bottom: 15px;
 }
 
-/* Botones Acción */
 .action-btn {
     width: 100%;
     padding: 18px;
@@ -213,24 +230,11 @@
     box-shadow: var(--shadow);
     margin-bottom: 10px;
     cursor: pointer;
-    color: #444; /* Color base para que se vea el texto */
+    color: #444;
 }
 
 .dark-mode {
     filter: invert(0.92) hue-rotate(180deg);
-}
-
-/* --- ADICIONES PARA LAS IMÁGENES --- */
-
-.btn-blue-text {
-    color: #2b58f0 !important; /* Color azul para los botones en fondo morado */
-}
-
-.extra-stats-card {
-    background: var(--white);
-    padding: 20px;
-    border-radius: 25px;
-    box-shadow: var(--shadow);
 }
 
 .stat-line {

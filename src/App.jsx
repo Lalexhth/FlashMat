@@ -2,6 +2,10 @@
 import { QRCodeSVG } from 'qrcode.react';
 import './App.css';
 
+// Importación de los logos para compatibilidad con Vite
+const logoGato = '/logo.png';
+const logoLetras = '/letras.png'; // <--- Nombre que debes usar en /public
+
 const App = () => {
     // Estados de navegación (Actualizado para evitar 404)
     const [view, setView] = useState(() => {
@@ -143,11 +147,15 @@ const App = () => {
     return (
         <div className={`app-shell ${modoOscuro ? 'dark-mode' : ''}`}>
 
-            {/* SPLASH SCREEN */}
+            {/* SPLASH SCREEN CON LOGOS ACTUALIZADO */}
             {view === 'splash' && (
                 <div className="screen splash-bg">
-                    <h1 className="logo-text-splash">Beats</h1>
-                    <div style={{ fontSize: '80px' }}>🐱</div>
+                    {/* Imagen de las letras Beats (ARRIBA) */}
+                    <img src={logoLetras} alt="Beats Text" className="beats-text-img" />
+
+                    {/* Imagen del gato FlashMat (ABAJO) */}
+                    <img src={logoGato} alt="FlashMat Logo" className="main-logo-img" />
+
                     <button className="action-btn" style={{ background: 'var(--green-brand)', color: 'white', marginTop: '40px', width: '200px' }} onClick={() => navigateTo('menu')}>Comenzar</button>
                 </div>
             )}
